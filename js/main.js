@@ -36,8 +36,9 @@ const query = `
 async function fetchTasks() {
     // fetch(住所, 設定) でインターネット越しにリクエストを送る
     // await … 返事が来るまでここで待つ（付け忘れると Promise という「予約票」が返ってくる）
+    let response;
     try {
-        const response = await fetch(API_URL, {
+        response = await fetch(API_URL, {
             method: "POST", // データを「送る」タイプのリクエスト
             headers: {
                 "Content-Type": "application/json", // 「中身はJSONです」という宣言

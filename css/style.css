@@ -8,5 +8,6 @@
 }
 
 #map-area {
+    position: relative;
     flex: 1;
 }

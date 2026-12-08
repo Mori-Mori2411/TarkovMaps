@@ -110,7 +110,7 @@ function renderTaskList() {
     console.log("Selected Trader:", selectedTrader);
     console.log("Selected Map:", selectedMap);
     const filteredTasks = allTasks.filter(function (task) {
-        return task.trader === selectedTrader && task.mapKey === selectedMap;
+        return task.traderKey === selectedTrader && task.mapKey === selectedMap;
     });
 
     filteredTasks.forEach(function (task) {

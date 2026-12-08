@@ -7,7 +7,8 @@
 const BASE_URL = "https://json.tarkov.dev/regular";
 
 let selectedTrader = "Prapor"; // 選択中のトレーダー名（初期値はPrapor）
-let selectedMap = "customs"; // 選択中のマップ名（初期値はCustoms）
+let selectedMap = "customs"; // 選択中のマップキー（初期値はCustoms）
+let allTasks = []; // 取得したタスクの一覧を入れておく配列（初期値は空）
 
 // --------------------------------------------------
 // JSON版APIの特徴（GraphQL版との違い）
@@ -99,29 +100,46 @@ async function fetchTasks() {
     });
 }
 
+function renderTaskList() {
+    let taskListContainer = document.getElementById("task-list");
+    taskListContainer.innerHTML = ""; // 既存のタスクをクリア
+
+    const filteredTasks = allTasks.filter(function (task) {
+        return task.trader === selectedTrader && task.mapKey === selectedMap;
+    });
+
+    filteredTasks.forEach(function (task) {
+        const taskItem = document.createElement("div");
+        taskItem.textContent = task.taskName + " / " + task.trader + " / " + (task.map ? task.map : "マップ指定なし");
+        taskListContainer.appendChild(taskItem);
+    });
+}
+
 // --------------------------------------------------
 // 実行してConsoleに表示する
 // --------------------------------------------------
 async function main() {
-    const tasks = await fetchTasks();
+    allTasks = await fetchTasks();
 
-    const filteredTasks = tasks.filter(function (task) {
+    const filteredTasks = allTasks.filter(function (task) {
         return task.trader === selectedTrader && task.mapKey === selectedMap;
     });
 
     console.log(selectedTrader + "の" + selectedMap + "タスク:", filteredTasks);
 
-    console.log("タスクの件数:", tasks.length);
+    console.log("タスクの件数:", allTasks.length);
 
     // ① 最初の5件だけ丸ごと表示。開発者ツールで ▶ を押して中を見てみる
     //    slice(0, 5) … 配列の0番目から5番目の手前まで（＝最初の5件）を取り出す
-    console.log("最初の5件:", tasks.slice(0, 5));
+    console.log("最初の5件:", allTasks.slice(0, 5));
 
     // ② 1件ずつ文字で表示する（多いので最初の10件だけ）
-    tasks.slice(0, 10).forEach(function (task) {
+    allTasks.slice(0, 10).forEach(function (task) {
         const mapName = task.map ? task.map : "マップ指定なし";
         console.log(task.taskName + " / " + task.trader + " / " + mapName);
     });
+
+    renderTaskList(); // タスク一覧を表示する関数を呼び出す
 }
 
 main();

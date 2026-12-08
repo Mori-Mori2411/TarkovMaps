@@ -6,6 +6,9 @@
 // 通常版（PvPの通常モード）のデータの住所。PvE版なら "regular" を "pve" にする
 const BASE_URL = "https://json.tarkov.dev/regular";
 
+let selectedTrader = "Prapor"; // 選択中のトレーダー名（初期値はPrapor）
+let selectedMap = "customs"; // 選択中のマップ名（初期値はCustoms）
+
 // --------------------------------------------------
 // JSON版APIの特徴（GraphQL版との違い）
 // --------------------------------------------------
@@ -102,9 +105,11 @@ async function fetchTasks() {
 async function main() {
     const tasks = await fetchTasks();
 
-    const PraporTasks = tasks.filter(function (task) {
-        return task.trader === "Prapor" && task.mapKey === "customs";
+    const filteredTasks = tasks.filter(function (task) {
+        return task.trader === selectedTrader && task.mapKey === selectedMap;
     });
+
+    console.log(selectedTrader + "の" + selectedMap + "タスク:", filteredTasks);
 
     console.log("タスクの件数:", tasks.length);
 

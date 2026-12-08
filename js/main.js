@@ -101,17 +101,35 @@ async function fetchTasks() {
 }
 
 function renderTaskList() {
-    let taskListContainer = document.getElementById("task-list");
+    const taskListContainer = document.getElementById("task-list");
     taskListContainer.innerHTML = ""; // 既存のタスクをクリア
 
+    console.log("Selected Trader:", selectedTrader);
+    console.log("Selected Map:", selectedMap);
     const filteredTasks = allTasks.filter(function (task) {
         return task.trader === selectedTrader && task.mapKey === selectedMap;
     });
 
     filteredTasks.forEach(function (task) {
         const taskItem = document.createElement("div");
-        taskItem.textContent = task.taskName + " / " + task.trader + " / " + (task.map ? task.map : "マップ指定なし");
+        taskItem.className = "task-item";
+        taskItem.textContent = task.taskName;
         taskListContainer.appendChild(taskItem);
+    });
+}
+
+function setupEvents() {
+    const traderTabs = document.getElementById("trader-select");
+    const mapTabs = document.getElementById("map-select");
+    selectedTrader = traderTabs.value;
+    selectedMap = mapTabs.value;
+    traderTabs.addEventListener("change", function () {
+        selectedTrader = traderTabs.value;
+        renderTaskList();
+    });
+    mapTabs.addEventListener("change", function () {
+        selectedMap = mapTabs.value;
+        renderTaskList();
     });
 }
 
@@ -120,25 +138,7 @@ function renderTaskList() {
 // --------------------------------------------------
 async function main() {
     allTasks = await fetchTasks();
-
-    const filteredTasks = allTasks.filter(function (task) {
-        return task.trader === selectedTrader && task.mapKey === selectedMap;
-    });
-
-    console.log(selectedTrader + "の" + selectedMap + "タスク:", filteredTasks);
-
-    console.log("タスクの件数:", allTasks.length);
-
-    // ① 最初の5件だけ丸ごと表示。開発者ツールで ▶ を押して中を見てみる
-    //    slice(0, 5) … 配列の0番目から5番目の手前まで（＝最初の5件）を取り出す
-    console.log("最初の5件:", allTasks.slice(0, 5));
-
-    // ② 1件ずつ文字で表示する（多いので最初の10件だけ）
-    allTasks.slice(0, 10).forEach(function (task) {
-        const mapName = task.map ? task.map : "マップ指定なし";
-        console.log(task.taskName + " / " + task.trader + " / " + mapName);
-    });
-
+    setupEvents(); // イベントリスナーを設定する関数を呼び出す
     renderTaskList(); // タスク一覧を表示する関数を呼び出す
 }
 

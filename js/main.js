@@ -96,10 +96,13 @@ async function fetchTasks() {
             trader: translate(tradersDict.data, trader.name),
             map: map ? translate(mapsDict.data, map.name) : null,
             mapKey: map ? map.normalizedName : null, // SVGファイルを選ぶとき用（例: "customs"）
+            traderKey: trader.normalizedName, // SVGファイルを選ぶとき用（例: "prapor"）
         };
     });
 }
-
+// --------------------------------------------------
+// タスク一覧を表示する関数
+// --------------------------------------------------
 function renderTaskList() {
     const taskListContainer = document.getElementById("task-list");
     taskListContainer.innerHTML = ""; // 既存のタスクをクリア
@@ -117,12 +120,14 @@ function renderTaskList() {
         taskListContainer.appendChild(taskItem);
     });
 }
-
+// --------------------------------------------------
+//各種selectで選んだトレーダーやマップを反映するためのイベントリスナーを設定する関数
+//--------------------------------------------------
 function setupEvents() {
     const traderTabs = document.getElementById("trader-select");
     const mapTabs = document.getElementById("map-select");
-    selectedTrader = traderTabs.value;
-    selectedMap = mapTabs.value;
+    traderTabs.value = selectedTrader;
+    mapTabs.value = selectedMap;
     traderTabs.addEventListener("change", function () {
         selectedTrader = traderTabs.value;
         renderTaskList();
